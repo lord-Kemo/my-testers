@@ -152,7 +152,7 @@ agent_run() {
       > results/agent-output.json 2> results/agent-errors.txt
   else
     PATH="$PWD/scripts/android/shim:$PATH" claude -p "$3" \
-      --model "$1" --max-turns "$2" $BUDGET_ARGS --output-format json --tools "$AGENT_TOOLS" --allowedTools "$ALLOWED" --system-prompt "$AGENT_SYSTEM_PROMPT" \
+      --model "$1" --max-turns "$2" $BUDGET_ARGS --output-format json --tools "$AGENT_TOOLS" --allowedTools "${ALLOWED/Bash(adb:\*)/Bash(adb shell:*),Bash(adb exec-out:*),Bash(adb logcat:*),Bash(adb devices:*)}" --system-prompt "$AGENT_SYSTEM_PROMPT" \
       > results/agent-output.json 2> results/agent-errors.txt
   fi
 }
